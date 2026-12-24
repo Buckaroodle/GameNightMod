@@ -36,21 +36,18 @@ SMODS.Joker {
             end
         end]]
         if context.before then
-            --local fail = false
-            for i, playing_card in ipairs(context.full_hand) do
+            for _, playing_card in ipairs(context.full_hand) do
                 if not SMODS.has_no_rank(playing_card) and playing_card:get_id() ~= 6 then
-                    print('test!')
-                    --fail = true
                     return
                 end
             end
-            --if not fail then
+            if SMODS.pseudorandom_probability(card, 'bgn_polygon', card.ability.extra.numerator, card.ability.extra.denominator) then
                 for i, playing_card in ipairs(context.scoring_hand) do
-                    if SMODS.pseudorandom_probability(card, 'bgn_polygon', card.ability.extra.numerator, card.ability.extra.denominator) then
+                    if not playing_card.edition.key == 'e_polychrome' then
                         playing_card:set_edition('e_polychrome')
                     end
                 end
-            --end
+            end
         end
     end
 }

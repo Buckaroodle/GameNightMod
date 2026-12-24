@@ -14,7 +14,7 @@ SMODS.Edition {
         return G.GAME.edition_rate * self.weight
     end,
     in_pool = function(self, args)
-        if args and args.source:sub(1, 16) == 'standard_edition' or args.source:sub(1, 8) == 'illusion' then
+        if args and args.source and ((args.source:sub(1, 16) == 'standard_edition') or (args.source:sub(1, 8) == 'illusion')) then
             return false
         else
             return true
@@ -182,7 +182,7 @@ SMODS.Joker:take_ownership('j_swashbuckler',
         end
         for _, item in ipairs(G.consumeables and G.consumeables.cards or {}) do
             if item.ability.set == 'Joker' and item ~= card then
-                print(item.sell_cost)
+                --print(item.sell_cost)
                 sell_cost = sell_cost + item.sell_cost
             end
         end

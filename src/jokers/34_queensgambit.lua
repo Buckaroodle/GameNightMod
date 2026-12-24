@@ -11,8 +11,8 @@ SMODS.Joker {
         x = 3,
         y = 6
     },
-    rarity = 1,
-    cost = 5,
+    rarity = 2,
+    cost = 6,
     blueprint_compat = false,
     calculate = function(self, card, context)
         if context.final_scoring_step then

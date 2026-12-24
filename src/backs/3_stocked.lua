@@ -37,14 +37,14 @@ SMODS.Back {
     end]]
     locked_loc_vars = function(self, info_queue, back)
         local other_name = localize('k_unknown')
-        if G.P_CENTERS['b_bgn_pinochle'].unlocked then
-            other_name = localize { type = 'name_text', set = 'Back', key = 'b_bgn_pinochle' }
+        if G.P_CENTERS['b_bgn_travel'].unlocked then
+            other_name = localize { type = 'name_text', set = 'Back', key = 'b_bgn_travel' }
         end
 
         return { vars = { other_name } }
     end,
     check_for_unlock = function(self, args)
-        return args.type == 'win_deck' and get_deck_win_stake('b_bgn_pinochle') > 0
+        return args.type == 'win_deck' and get_deck_win_stake('b_bgn_travel') > 0
     end
 
 }

@@ -64,20 +64,6 @@ end
 '''
 match_indent = true
 
-#[[patches]] 
-#[patches.pattern]
-#target = "functions/state_events.lua"
-#pattern = "draw_card(G.play,G.discard, it*100/play_count,'down', false, v)"
-#position = "at"
-#payload = '''
-#if SMODS.has_enhancement(v, "m_bgn_holepunched") then
-    #draw_card(G.play, G.bgn_holepunched_discard, it*100/play_count,'down', false, v)
-#else
-    #draw_card(G.play,G.discard, it*100/play_count,'down', false, v)
-#end
-#'''
-#match_indent = true
-
 [[patches]] # only runs when boss is defeated
 [patches.pattern]
 target = "functions/state_events.lua"
@@ -93,7 +79,7 @@ end
 '''
 match_indent = true
 
-[[patches]]
+[[patches]] # adds money row in the cashout screen for hole punched cards
 [patches.pattern]
 target = "functions/state_events.lua"
 pattern = "if G.GAME.dollars >= 5 and not G.GAME.modifiers.no_interest then"
@@ -125,9 +111,7 @@ elseif string.find(config.name, 'other') then
 '''
 match_indent = true
 
-#ease_discard(-1)
-
-[[patches]]
+[[patches]] # merge hands and discards when on freestyle deck
 [patches.pattern]
 target = "functions/state_events.lua"
 pattern = "ease_discard(-1)"
@@ -141,7 +125,7 @@ end
 '''
 match_indent = true
 
-[[patches]]
+[[patches]] # prevent discarding on last hand on freestyle deck
 [patches.pattern]
 target = "functions/button_callbacks.lua"
 pattern = "if G.GAME.current_round.discards_left <= 0 or #G.hand.highlighted <= 0 or #G.hand.highlighted > math.max(G.GAME.starting_params.discard_limit, 0) then"
@@ -151,7 +135,7 @@ if ((G.GAME.current_round.discards_left <= 0) and not G.GAME.bgn_onlyhands) or (
 '''
 match_indent = true
 
-[[patches]]
+[[patches]] # freestyle deck thing
 [patches.pattern]
 target = "functions/common_events.lua"
 pattern = "G.GAME.current_round.hands_left = G.GAME.current_round.hands_left + mod"
@@ -431,7 +415,6 @@ if self.edition and self.edition.key == 'e_bgn_wee' then
 end
 '''
 match_indent = true
-
 
 # if _key:sub(1, 16) == 'standard_edition' or _key:sub(1, 8) == 'illusion' then
 

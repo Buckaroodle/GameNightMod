@@ -11,7 +11,7 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            Xmult = 3
+            Xmult = 2.5
         }
     },
     rarity = 3,
@@ -30,7 +30,7 @@ SMODS.Joker {
     end,
 
     calculate = function(self, card, context)
-        if context.card_added or context.buying_self then
+        --[[if context.card_added or context.buying_self then
             G.E_MANAGER:add_event(Event({
             func = function() 
                 for _, jokers in ipairs(G.jokers.cards) do
@@ -46,6 +46,19 @@ SMODS.Joker {
                 return true 
             end,
             }))
+        end]]
+        if context.end_of_round and context.game_over == false and context.main_eval and context.beat_boss then
+            local eligible_jokers = {}
+            for _, joker in ipairs(G.jokers.cards) do
+                if joker.config.center.eternal_compat == true and not SMODS.is_eternal(joker, self) then
+                    eligible_jokers[#eligible_jokers+1] = joker
+                    --joker:add_sticker("eternal", true)
+                end
+            end
+            if #eligible_jokers > 0 then
+                local chosen_joker = pseudorandom_element(eligible_jokers, 'bgn_dominanttrait')
+                chosen_joker:add_sticker("eternal", true)
+            end
         end
         if context.joker_main then
             return {

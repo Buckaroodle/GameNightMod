@@ -7,6 +7,21 @@ SMODS.Blind {
     mult = 2,
     boss = { min = 3, max = 10 },
     boss_colour = HEX('E58366'),
+    in_pool = function(self, args)
+        if G.jokers then
+            for _, joker in ipairs(G.jokers.cards or {}) do
+                if joker:has_attribute('retrigger') then
+                    return true
+                end
+            end
+        end
+        for _, playing_card in ipairs(G.playing_cards or {}) do
+            if playing_card:get_seal() == 'Red' then
+                return true
+            end
+        end
+        return false
+    end
     --[[calculate = function(self, blind, context)
         local temp = G.GAME.blind and G.GAME.blind.disabled
         if temp then

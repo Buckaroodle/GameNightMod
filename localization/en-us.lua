@@ -130,9 +130,8 @@ return {
                     {
                       '{X:mult,C:white}X#1#{} Mult'
                     },{
-                        'All Jokers gain',
-                        'Eternal stickers',
-                        '{C:inactive,s:0.8}(restrictions apply)'
+                        'When {C:attention}Boss Blind{} is defeated,',
+                        'a random {C:attention}Joker{} becomes {C:red}Eternal',
                     }
                 }
             },
@@ -679,8 +678,8 @@ return {
             j_bgn_dance = {
                 name = 'Dance!',
                 text = {
-                    'Earn {C:money}$#1#{} if',
-                    'your hand of cards',
+                    'After drawing cards,',
+                    'earn {C:money}$#1#{} if your hand',
                     'does {C:red}not{} contain your',
                     'most played {C:attention}hand type'
                 }
@@ -701,9 +700,9 @@ return {
                 name = 'Polygon',
                 text = {
                     'If hand contains only {C:attention}6s,',
-                    'scoring cards have a',
-                    '{C:green}#1# in #2#{} chance to',
-                    'gain {C:dark_edition}Polychrome'
+                    '{C:green}#1# in #2#{} chance for',
+                    'all scoring cards to',
+                    'gain {C:dark_edition}Polychrome',
                 }
             },
             j_bgn_landlord = {
@@ -712,8 +711,8 @@ return {
                     {
                       '{X:mult,C:white}X#1#{} Mult'
                     },{
-                        'All Jokers gain',
-                        'Rental stickers',
+                        'When {C:attention}Boss Blind{} is defeated,',
+                        'a random {C:attention}Joker{} becomes {C:money}Rental',
                     }
                 }
             },
@@ -855,6 +854,82 @@ return {
                     '{C:inactive}[#1#]'
                 }
             },
+            j_bgn_dead_hand = {
+                name = 'Ghost Hand',
+                text = {
+                    'When a card is {C:red}destroyed{},',
+                    'gain {C:blue}+1{} Hand this round'
+                }
+            },
+            j_bgn_spider = {
+                name = 'The Spider',
+                text = {
+                    'If {C:attention}poker hand{} is a {C:attention}Straight Flush{},',
+                    'every played {C:attention}card{} permanently gains',
+                    '{C:mult}+#1#{} Mult when scored'
+                }
+            },
+            j_bgn_cuttle = {
+                name = 'Cuttle',
+                text = {
+                    'If played hand has only 1 numerical card,',
+                    'the rank of the card dictates the effect',
+                    '{C:inactive}Hover over this card for 5 seconds',
+                    '{C:inactive}to see all possible effects',
+                    '#1#',
+                    '#2#',
+                    '#3#'
+                }
+            },
+            j_bgn_squop = {
+                name = 'Squop',
+                text = {
+                    'All cards in {C:attention}Standard Packs{}',
+                    'will have a random {C:attention}seal'
+                }
+            },
+            j_bgn_justone = {
+                name = 'Just One',
+                text = {
+                    'Scoring cards',
+                    'permanently gain {C:mult}+#1#{} Mult'
+                }
+            },
+            j_bgn_golf = {
+                name = 'Golf',
+                text = {
+                    'Scoring cards give {C:chips}+#1#{} Chips',
+                    'if played hand contains a {C:attention}#2#'
+                }
+            },
+            j_bgn_tictactoe = {
+                name = 'Tic-Tac-Toe',
+                text = {
+                    'Scoring cards give {C:mult}+#1#{} Mult',
+                    'if played hand contains a {C:attention}#2#'
+                }
+            },
+            j_bgn_connectfour = {
+                name = 'Connect Four',
+                text = {
+                    'Scoring cards give {C:chips}+#1#{} Chips',
+                    'if played hand contains a {C:attention}#2#'
+                }
+            },
+            j_bgn_gomoku = {
+                name = 'Gomoku',
+                text = {
+                    'Scoring cards give {C:mult}+#1#{} Mult',
+                    'if played hand contains a {C:attention}#2#'
+                }
+            },
+            j_bgn_faceblindness = {
+                name = 'Face Blindness',
+                text = {
+                    'All cards are',
+                    '{C:red}not{} considered {C:attention}face{} cards'
+                }
+            }
         },
 
         Back = {
@@ -907,6 +982,20 @@ return {
                 unlock = {
                     "Destroy the",
                     "{C:attention}Old Maid{}"
+                }
+            },
+            b_bgn_travel = {
+                name = 'Travel Deck',
+                text = {
+                    '{C:attention}#1#{} Joker slot',
+                    'Start run with the',
+                    '{C:tarot,T:v_crystal_ball}#2#{} voucher',
+                    'and {C:attention}2{} copies of {C:spectral,T:c_bgn_hasbro}#3#'
+                },
+                unlock = {
+                    "Win a run with",
+                    "{C:attention}#1#{}",
+                    "on any difficulty",
                 }
             }
         },
@@ -1163,9 +1252,8 @@ return {
             bl_bgn_tile = {
                 name = 'The Tile',
                 text = {
-                    'All face cards are',
-                    'rankless and',
-                    'always score'
+                    'Face cards are',
+                    'drawn last',
                 }
             },
             bl_bgn_ship = {
@@ -1257,9 +1345,9 @@ return {
             bl_bgn_buzzer = {
                 name = 'The Buzzer',
                 text = {
-                    'Only hand types that',
-                    'have been discarded',
-                    'this Ante'
+                    'Playing a',
+                    '#1# destroys',
+                    'all scoring cards'
                 }
             },
             bl_bgn_token = {

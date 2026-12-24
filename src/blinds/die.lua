@@ -16,5 +16,20 @@ SMODS.Blind {
                 numerator = 0
             }
         end
+    end,
+    in_pool = function(self, args)
+        if G.jokers then
+            for _, joker in ipairs(G.jokers.cards or {}) do
+                if joker:has_attribute('chance') then
+                    return true
+                end
+            end
+        end
+        for _, playing_card in ipairs(G.playing_cards or {}) do
+            if SMODS.has_enhancement(playing_card, 'm_lucky') or SMODS.has_enhancement(playing_card, 'm_glass') then
+                return true
+            end
+        end
+        return false
     end
 }

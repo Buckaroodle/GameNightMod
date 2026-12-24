@@ -26,13 +26,14 @@ SMODS.Joker {
         }
     end,
     calculate = function(self, card, context)
-        if context.end_of_round and context.game_over == false and context.main_eval and context.beat_boss then
+        if context.end_of_round and context.game_over == false and context.main_eval and context.beat_boss and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
             G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
             G.E_MANAGER:add_event(Event({
                 func = (function()
                     G.E_MANAGER:add_event(Event({
                         func = function()
                             SMODS.add_card {key = 'c_bgn_squeezers'}
+                            G.GAME.consumeable_buffer = 0
                             return true
                         end
                     }))

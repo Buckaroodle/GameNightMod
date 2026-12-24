@@ -8,12 +8,33 @@ SMODS.Blind {
     mult = 2,
     boss = { min = 3, max = 10 },
     boss_colour = HEX('D6C99A'),
+    --[[calculate = function(self, blind, context)
+        if blind.disabled then return end
+    end,]]
     calculate = function(self, blind, context)
         if blind.disabled then return end
-    end
+
+        if context.drawing_cards then
+            local chosen_cards = {}
+            --local target_amount = #context.amount
+            for i = #G.deck.cards, 1, -1 do
+                if #chosen_cards >= context.amount then
+                    break 
+                end
+                local card = G.deck.cards[i]
+                if not card:is_face() then
+                    table.insert(chosen_cards, 1, card)
+                    table.remove(G.deck.cards, i)
+                end
+            end
+            for _, card in ipairs(chosen_cards) do
+                table.insert(G.deck.cards, card)
+            end
+        end
+    end,
 }
 
-local has_no_rank_ref = SMODS.has_no_rank
+--[[local has_no_rank_ref = SMODS.has_no_rank
 function SMODS.has_no_rank(card)
     if G.bgn_dont_crash then return has_no_rank_ref(card) end
     G.bgn_dont_crash = true
@@ -35,4 +56,4 @@ function SMODS.always_scores(card)
     end
     G.bgn_dont_crash = nil
     return always_scores_ref(card)
-end
+end]]

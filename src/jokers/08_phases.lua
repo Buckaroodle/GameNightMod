@@ -15,7 +15,7 @@ SMODS.Joker {
     config = {
         extra = {
             mult = 0,
-            mult_gain = 5,
+            mult_gain = 4,
             hand_types_this_ante = {}
         }
     },

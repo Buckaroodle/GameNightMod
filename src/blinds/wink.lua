@@ -28,5 +28,13 @@ SMODS.Blind {
                 table.insert(G.deck.cards, card)
             end
         end
+    end,
+    in_pool = function(self, args)
+        for _, playing_card in ipairs(G.playing_cards or {}) do
+            if playing_card:get_seal() then
+                return true
+            end
+        end
+        return false
     end
 }
