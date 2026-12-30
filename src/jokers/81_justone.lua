@@ -2,7 +2,8 @@ SMODS.Joker {
     key = 'justone',
     atlas = 'bgn_joker_sprites',
     attributes = {
-        'mult'
+        'mult',
+        'perma_bonus'
     },
     pos = {
         x = 7,

@@ -282,9 +282,11 @@ return {
             j_bgn_hungryhippo = {
                 name = 'Hungry Hippo',
                 text = {
-                    'If a {C:attention}Food Joker{} is destroyed,',
-                    'this Joker gains {X:mult,C:white}X#2#{C:inactive} Mult',
-                    '{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)'
+                    'When {C:attention}Blind{} is selected,',
+                    '{C:red}destroy{} all {C:attention}Food Jokers{} and',
+                    'gain {X:mult,C:white}X#2#{} Mult for each',
+                    'card destroyed',
+                    '{C:inactive}(Currently {X:mult,C:white}X#1#{C:inactive} Mult)',
                 }
             },
             j_bgn_mancala = {
@@ -898,29 +900,32 @@ return {
             j_bgn_golf = {
                 name = 'Golf',
                 text = {
-                    'Scoring cards give {C:chips}+#1#{} Chips',
-                    'if played hand contains a {C:attention}#2#'
+                    '{C:chips}+#1#{} Chips if scoring',
+                    'hand contains',
+                    '{C:attention}2{} or more cards'
                 }
             },
             j_bgn_tictactoe = {
                 name = 'Tic-Tac-Toe',
                 text = {
-                    'Scoring cards give {C:mult}+#1#{} Mult',
-                    'if played hand contains a {C:attention}#2#'
+                    '{C:chips}+#1#{} Chips if scoring',
+                    'hand contains',
+                    '{C:attention}3{} or more cards'
                 }
             },
             j_bgn_connectfour = {
                 name = 'Connect Four',
                 text = {
-                    'Scoring cards give {C:chips}+#1#{} Chips',
-                    'if played hand contains a {C:attention}#2#'
+                    '{C:mult}+#1#{} Mult if scoring',
+                    'hand contains',
+                    '{C:attention}4{} or more cards'
                 }
             },
             j_bgn_gomoku = {
                 name = 'Gomoku',
                 text = {
-                    'Scoring cards give {C:mult}+#1#{} Mult',
-                    'if played hand contains a {C:attention}#2#'
+                    '{C:mult}+#1#{} Mult if scoring',
+                    'hand contains {C:attention}5{} cards'
                 }
             },
             j_bgn_faceblindness = {

@@ -2,7 +2,6 @@ SMODS.Joker {
     key = 'golf',
     atlas = 'bgn_joker_sprites',
     attributes = {
-        'hand_type',
         'chips'
     },
     --unlocked = false,
@@ -12,8 +11,7 @@ SMODS.Joker {
     },
     config = {
         extra = {
-            chips = 20,
-            poker_hand = 'Pair'
+            chips = 40,
         }
     },
     rarity = 1,
@@ -22,12 +20,11 @@ SMODS.Joker {
         return {
             vars = {
                 card.ability.extra.chips,
-                localize(card.ability.extra.poker_hand, 'poker_hands')
             }
         }
     end,
     calculate = function(self, card, context)
-        if context.individual and context.cardarea == G.play and next(context.poker_hands[card.ability.extra.poker_hand]) then
+        if context.joker_main and #context.scoring_hand >= 2 then
             return {
                 chips = card.ability.extra.chips
             }

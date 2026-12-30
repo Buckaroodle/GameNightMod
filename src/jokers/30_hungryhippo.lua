@@ -27,14 +27,26 @@ SMODS.Joker {
         }
     end,
     calculate = function(self, card, context)
-        if context.joker_type_destroyed and context.card:has_attribute('food') then
-            --if context.card:has_attribute('food') then
-                card.ability.extra.Xmult = card.ability.extra.Xmult + card.ability.extra.Xmult_gain
+        if context.setting_blind and not context.blueprint then
+            local jokers_to_destroy = {}
+            for i = 1, #G.jokers.cards do
+                if G.jokers.cards[i] ~= card and not SMODS.is_eternal(G.jokers.cards[i], card) and G.jokers.cards[i]:has_attribute('food') then
+                    jokers_to_destroy[#jokers_to_destroy+1] = G.jokers.cards[i]
+                end
+            end
+            for i = 1, #G.consumeables.cards do
+                if G.consumeables.cards[i].ability.set == 'Joker' and G.consumeables.cards[i] ~= card and not SMODS.is_eternal(G.consumeables.cards[i], card) and G.consumeables.cards[i]:has_attribute('food') then
+                    jokers_to_destroy[#jokers_to_destroy+1] = G.consumeables.cards[i]
+                end
+            end
+            if #jokers_to_destroy > 0 then
+                card.ability.extra.Xmult = card.ability.extra.Xmult + (card.ability.extra.Xmult_gain * #jokers_to_destroy)
+                SMODS.destroy_cards(jokers_to_destroy)
                 return {
                     message = localize('k_upgrade_ex'),
                     colour = G.C.MULT,
                 }
-            --end
+            end
         end
         if context.joker_main then
             return {
